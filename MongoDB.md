@@ -45,6 +45,7 @@ JavaScript enables complicated transactions and queries on the database engine. 
 ### Tautologies: 
 
 These attacks allow bypassing authentication or access mechanisms by injecting code in conditional statements, thereby generating expressions that are always true (tautologies). Attackers can exploit this to log in to the system without appropriate credentials.
+
 ![image](https://user-images.githubusercontent.com/60611235/116786309-afcf3580-aabf-11eb-994d-051178e3dacc.png)
 
 ### Origin violation:
