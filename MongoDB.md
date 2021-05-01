@@ -40,11 +40,12 @@ The MongoDB API expects BSON (Binary JSON) calls, and includes a secure BSON que
 
 ### JavaScript Injections:
 
-JavaScript enables complicated transactions and queries on the database engine. Passing unsanitized/unresolved user input to these queries might allow for injection of arbitrary JavaScript code, which could result in illegal data extraction or alteration. 
+JavaScript enables complicated transactions and queries on the database engine. Passing unsanitized/unresolved user input to these queries might allow for injection of arbitrary JavaScript code, which could result in illegal data extraction or alteration. 
 
 ### Tautologies: 
 
 These attacks allow bypassing authentication or access mechanisms by injecting code in conditional statements, thereby generating expressions that are always true (tautologies). Attackers can exploit this to log in to the system without appropriate credentials.
+![image](https://user-images.githubusercontent.com/60611235/116786309-afcf3580-aabf-11eb-994d-051178e3dacc.png)
 
 ### Origin violation:
 
@@ -69,7 +70,9 @@ All user inputs must be validated to ensure that malicious values are not used.
 As a rule, in web application security, the principle of least privilege must be followed. This way, the reach of attackers, in case of successful attacks, can be limited.
 
 ### Database Wide Constraints:
-We can implement a database wide constraint that won’t allow arbitrary JavaScript expression to be ran. By using a mongod.conf file we can set the javascriptEnabled property to false. 
+We can implement a database wide constraint that won’t allow arbitrary JavaScript expression to be ran. By using a mongod.conf file we can set the javascriptEnabled property to false such as-
+
+![image](https://user-images.githubusercontent.com/60611235/116786318-c8d7e680-aabf-11eb-9128-a70066541ef4.png)
 
 
 
