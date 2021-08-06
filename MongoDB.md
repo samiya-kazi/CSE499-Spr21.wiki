@@ -48,15 +48,15 @@ MongoDB suffers from hash attacks. Though hash injections are not dangerous as S
 
 ### Clear text data:
 
-MongoDB data ﬁle are stored as clear text. No encryption mechanism is applied to encrypt thedata. If any unauthorized user get access to the database, can gain access over the valuable information very easily.In order to avoid this kind of security fears encryption algorithms must be applied to the sensitive information.Other than that access level for the database must be assigned and ﬁle system permissions must be implemented.
+MongoDB data ﬁle are stored as clear text. No encryption mechanism is applied to encrypt the data. If any unauthorized user get access to the database, can gain access over the valuable information very easily. In order to avoid this kind of security fears encryption algorithms must be applied to the sensitive information. Other than that access level for the database must be assigned and ﬁle system permissions must be implemented.
 
 ### Fast Password Hashing:
 
-MD5 is a fast password hashing algorithm. This means brute forcing passwords willalso become fast. Now a days processing becomes faster due to GPU processors. Fast hashing algorithms are notsuitable for password hash calculation. Algorithms like bcrypt or scrypt should be implemented which are slowin processing. The will prevent passwords from brute force attacks.
+MD5 is a fast password hashing algorithm. This means brute forcing passwords will also become fast. Now a days processing becomes faster due to GPU processors. Fast hashing algorithms are not suitable for password hash calculation. Algorithms like bcrypt or scrypt should be implemented which are slowing processing. The will prevent passwords from brute force attacks.
 
 ### Salt Reuse:
 
-The salt used while calculating hash of the password is “mongo”. This remains same for all the users.This causes a problem of hash collisions, which can add beneﬁt to the hackers
+The salt used while calculating hash of the password is “mongo”. This remains same for all the users. This causes a problem of hash collisions, which can add beneﬁt to the hackers
 
 ### Tautologies: 
 
