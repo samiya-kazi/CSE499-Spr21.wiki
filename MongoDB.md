@@ -42,6 +42,22 @@ The MongoDB API expects BSON (Binary JSON) calls, and includes a secure BSON que
 
 JavaScript enables complicated transactions and queries on the database engine. Passing unsanitized/unresolved user input to these queries might allow for injection of arbitrary JavaScript code, which could result in illegal data extraction or alteration. 
 
+### Hash Injections:
+
+MongoDB suffers from hash attacks. Though hash injections are not dangerous as SQLinjection. But they can attempt authentication bypass, DOS attacks and data leakage attacks. MongoDB Railscode is vulnerable to hash injections. There is a function param: [value] which does not check that whether it isa string or something else. This ﬂaw is used for hash injections.
+
+### Clear text data:
+
+MongoDB data ﬁle are stored as clear text. No encryption mechanism is applied to encrypt thedata. If any unauthorized user get access to the database, can gain access over the valuable information very easily.In order to avoid this kind of security fears encryption algorithms must be applied to the sensitive information.Other than that access level for the database must be assigned and ﬁle system permissions must be implemented.
+
+### Fast Password Hashing:
+
+MD5 is a fast password hashing algorithm. This means brute forcing passwords willalso become fast. Now a days processing becomes faster due to GPU processors. Fast hashing algorithms are notsuitable for password hash calculation. Algorithms like bcrypt or scrypt should be implemented which are slowin processing. The will prevent passwords from brute force attacks.
+
+### Salt Reuse:
+
+The salt used while calculating hash of the password is “mongo”. This remains same for all the users.This causes a problem of hash collisions, which can add beneﬁt to the hackers
+
 ### Tautologies: 
 
 These attacks allow bypassing authentication or access mechanisms by injecting code in conditional statements, thereby generating expressions that are always true (tautologies). Attackers can exploit this to log in to the system without appropriate credentials.
@@ -69,6 +85,11 @@ All user inputs must be validated to ensure that malicious values are not used.
 ### Least Privilege Policy:
 
 As a rule, in web application security, the principle of least privilege must be followed. This way, the reach of attackers, in case of successful attacks, can be limited.
+
+
+### Remove User: 
+Another problematic function is removeUser which just take one parameter that is user name andremove that user. This should also check that authorized user is doing the operation or not.
+
 
 ### Database Wide Constraints:
 We can implement a database wide constraint that won’t allow arbitrary JavaScript expression to be ran. By using a mongod.conf file we can set the javascriptEnabled property to false such as-
